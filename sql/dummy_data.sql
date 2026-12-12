@@ -18,11 +18,38 @@ INSERT INTO ADMIN (user_id, admin_level, appointed_at) VALUES
 (1, 'moderator', '2026-11-10 09:00:00');
 
 INSERT INTO SKILL (skill_id, skill_name, category) VALUES
-(1, 'Python',     'Language'),
-(2, 'SQL',        'Database'),
-(3, 'React',      'Frontend'),
-(4, 'JavaScript', 'Language'),
-(5, 'FastAPI',    'Backend');
+(1,  'Python',        'Language'),
+(2,  'SQL',           'Database'),
+(3,  'React',         'Frontend'),
+(4,  'JavaScript',    'Language'),
+(5,  'FastAPI',       'Backend'),
+(6,  'Java',          'Language'),
+(7,  'C++',           'Language'),
+(8,  'TypeScript',    'Language'),
+(9,  'Node.js',       'Backend'),
+(10, 'Flask',         'Backend'),
+(11, 'Django',        'Backend'),
+(12, 'Express',       'Backend'),
+(13, 'HTML',          'Frontend'),
+(14, 'CSS',           'Frontend'),
+(15, 'Next.js',       'Frontend'),
+(16, 'Tailwind CSS',  'Frontend'),
+(17, 'MySQL',         'Database'),
+(18, 'PostgreSQL',    'Database'),
+(19, 'MongoDB',       'Database'),
+(20, 'Redis',         'Database'),
+(21, 'AWS',           'Cloud'),
+(22, 'Azure',         'Cloud'),
+(23, 'Google Cloud',  'Cloud'),
+(24, 'Docker',        'DevOps'),
+(25, 'Kubernetes',    'DevOps'),
+(26, 'Git',           'Tools'),
+(27, 'Linux',         'Tools'),
+(28, 'Cybersecurity', 'Security'),
+(29, 'OWASP',         'Security'),
+(30, 'Authentication','Security'),
+(31, 'Machine Learning','AI'),
+(32, 'Data Analysis', 'AI');
 
 INSERT INTO USER_SKILL (user_id, skill_id, proficiency_level) VALUES
 (1, 1, 'Advanced'),
