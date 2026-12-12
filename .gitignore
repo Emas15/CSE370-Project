@@ -20,3 +20,5 @@ Thumbs.db
 
 # local tools / downloads
 tools/
+
+sql/_railway_init.sql
