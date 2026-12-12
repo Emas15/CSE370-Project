@@ -1,6 +1,7 @@
-// FastAPI base URL (local backend)
-// Port 8002: 8000/8001 were stuck by old local processes
-const API_BASE = 'http://127.0.0.1:8002'
+// FastAPI base URL
+// Local default: 8002
+// Deploy: set VITE_API_BASE in frontend env (Vercel/Railway)
+const API_BASE = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:8002'
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {

@@ -18,12 +18,20 @@ load_dotenv()
 
 
 def get_connection():
-    # XAMPP MySQL-e connect koro (localhost)
+    # Local XAMPP ba online MySQL (Railway)
+    # Railway MySQL plugin often gives MYSQLHOST / MYSQLUSER / ...
+    host = os.getenv("DB_HOST") or os.getenv("MYSQLHOST", "localhost")
+    user = os.getenv("DB_USER") or os.getenv("MYSQLUSER", "root")
+    password = os.getenv("DB_PASSWORD") or os.getenv("MYSQLPASSWORD", "")
+    database = os.getenv("DB_NAME") or os.getenv("MYSQLDATABASE", "devbook")
+    port = int(os.getenv("DB_PORT") or os.getenv("MYSQLPORT", "3306"))
+
     return mysql.connector.connect(
-        host=os.getenv("DB_HOST", "localhost"),
-        user=os.getenv("DB_USER", "root"),
-        password=os.getenv("DB_PASSWORD", ""),
-        database=os.getenv("DB_NAME", "devbook"),
+        host=host,
+        user=user,
+        password=password,
+        database=database,
+        port=port,
     )
 
 

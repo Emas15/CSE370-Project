@@ -8,6 +8,8 @@ Docs:
   http://127.0.0.1:8000/docs
 """
 
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -20,16 +22,21 @@ app = FastAPI(
     version="0.3.0",
 )
 
-# Frontend (React :5173) theke API call allow
-# na dile browser CORS error dibe
+# Local frontend + deploy frontend URL (CORS_ORIGINS=comma separated)
+_default_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+]
+_extra = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "").split(",")
+    if origin.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:5174",
-        "http://127.0.0.1:5174",
-    ],
+    allow_origins=_default_origins + _extra,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
