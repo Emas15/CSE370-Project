@@ -117,7 +117,7 @@ WHERE ps.project_id = %s -- ei project
     SELECT user_id FROM PROJECT WHERE project_id = %s
   ) -- <> mane not equal, owner bad
 GROUP BY u.user_id, u.full_name, u.bio, u.avatar_url -- ek user = ek row
-ORDER BY match_score DESC, u.full_name ASC; -- beshi score age
+ORDER BY match_score DESC, u.full_name ASC -- beshi score age
 """
 
 # hackathon skill matcher
