@@ -15,6 +15,9 @@ CREATE TABLE USER (
   password_hash  VARCHAR(255) NOT NULL,
   bio            TEXT,
   github_url     VARCHAR(255),
+  linkedin_url   VARCHAR(255),
+  facebook_url   VARCHAR(255),
+  avatar_url     VARCHAR(255),
   created_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -66,6 +69,7 @@ CREATE TABLE PROJECT (
   description   TEXT,
   github_link   VARCHAR(255),
   demo_link     VARCHAR(255),
+  image_url     VARCHAR(255),
   status        VARCHAR(30) NOT NULL,
   created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   user_id       INT NOT NULL,
@@ -117,7 +121,11 @@ CREATE TABLE STORY (
 -- refers_proj / refers_story: a post may optionally link a project or story
 CREATE TABLE POST (
   post_id      INT AUTO_INCREMENT PRIMARY KEY,
+  title        VARCHAR(150),
   content      TEXT NOT NULL,
+  inspiration  TEXT,
+  solution     TEXT,
+  image_url    VARCHAR(255),
   created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   user_id      INT NOT NULL,
   project_id   INT NULL,
@@ -158,6 +166,80 @@ CREATE TABLE COMMENT (
     FOREIGN KEY (post_id) REFERENCES POST(post_id)
     ON DELETE CASCADE,
   CONSTRAINT fk_comment_user
+    FOREIGN KEY (user_id) REFERENCES USER(user_id)
+    ON DELETE CASCADE
+);
+
+-- project_reacts: USER M:N PROJECT, ek user ek project e ekta reaction
+CREATE TABLE PROJECT_REACTS (
+  user_id         INT NOT NULL,
+  project_id      INT NOT NULL,
+  reaction_type   VARCHAR(30) NOT NULL,
+  PRIMARY KEY (user_id, project_id),
+  CONSTRAINT fk_project_reacts_user
+    FOREIGN KEY (user_id) REFERENCES USER(user_id)
+    ON DELETE CASCADE,
+  CONSTRAINT fk_project_reacts_project
+    FOREIGN KEY (project_id) REFERENCES PROJECT(project_id)
+    ON DELETE CASCADE
+);
+
+-- project_comment: comment project er detail page e, post er COMMENT alada
+CREATE TABLE PROJECT_COMMENT (
+  comment_id   INT AUTO_INCREMENT PRIMARY KEY,
+  content      TEXT NOT NULL,
+  created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  project_id   INT NOT NULL,
+  user_id      INT NOT NULL,
+  CONSTRAINT fk_project_comment_project
+    FOREIGN KEY (project_id) REFERENCES PROJECT(project_id)
+    ON DELETE CASCADE,
+  CONSTRAINT fk_project_comment_user
+    FOREIGN KEY (user_id) REFERENCES USER(user_id)
+    ON DELETE CASCADE
+);
+
+-- matcher help request: skill lagbe, ba ekta project e contribution lagbe
+CREATE TABLE COLLAB_REQUEST (
+  request_id   INT AUTO_INCREMENT PRIMARY KEY,
+  title        VARCHAR(150) NOT NULL,
+  details      TEXT NOT NULL,
+  kind         VARCHAR(20) NOT NULL, -- plan, project
+  created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  user_id      INT NOT NULL,
+  project_id   INT NULL,
+  CONSTRAINT fk_request_user
+    FOREIGN KEY (user_id) REFERENCES USER(user_id)
+    ON DELETE CASCADE,
+  CONSTRAINT fk_request_project
+    FOREIGN KEY (project_id) REFERENCES PROJECT(project_id)
+    ON DELETE SET NULL
+);
+
+-- request e kon skill er manush dorkar
+CREATE TABLE COLLAB_REQUEST_SKILL (
+  request_id  INT NOT NULL,
+  skill_id    INT NOT NULL,
+  PRIMARY KEY (request_id, skill_id),
+  CONSTRAINT fk_reqskill_request
+    FOREIGN KEY (request_id) REFERENCES COLLAB_REQUEST(request_id)
+    ON DELETE CASCADE,
+  CONSTRAINT fk_reqskill_skill
+    FOREIGN KEY (skill_id) REFERENCES SKILL(skill_id)
+    ON DELETE CASCADE
+);
+
+-- interested comment. messaging nai, profile er social diye reach out
+CREATE TABLE COLLAB_COMMENT (
+  comment_id   INT AUTO_INCREMENT PRIMARY KEY,
+  content      TEXT NOT NULL,
+  created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  request_id   INT NOT NULL,
+  user_id      INT NOT NULL,
+  CONSTRAINT fk_collab_comment_request
+    FOREIGN KEY (request_id) REFERENCES COLLAB_REQUEST(request_id)
+    ON DELETE CASCADE,
+  CONSTRAINT fk_collab_comment_user
     FOREIGN KEY (user_id) REFERENCES USER(user_id)
     ON DELETE CASCADE
 );

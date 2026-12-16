@@ -1,30 +1,309 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
 
-@theme {
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+/* light = cream paper. dark = espresso. accent = coffee brown */
+:root {
+  --ink: #1c1410;
+  --mist: #e2d0b6;
+  --line: #d2bba0;
+  --accent: #6f4e37;
+  --on-accent: #f6f0e6;
+  --accent-soft: #ddc7a8;
+  --card: #efe0cc;
+  --muted: #6b5344;
+  --hero: #2a1c14;
+  --on-hero: #f6f0e6;
+  --chip: #e8d4ba;
+  --chip-text: #4a3426;
+  --page-glow: #d7b896;
+  --page-top: #e6d3b8;
+  --page-bottom: #dcc6a8;
+}
+
+.dark {
+  --ink: #f6f0e6;
+  --mist: #2a211c;
+  --line: #3d322b;
+  --accent: #d7b899;
+  --on-accent: #1c1410;
+  --accent-soft: #3a2a22;
+  --card: #1c1612;
+  --muted: #f0e2d4;
+  --hero: #120e0c;
+  --on-hero: #f6f0e6;
+  --chip: #f8f1e7;
+  --chip-text: #4a3426;
+  --page-glow: #3a2a22;
+  --page-top: #140f0c;
+  --page-bottom: #1a1410;
+}
+
+@theme inline {
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", Georgia, serif;
-  --color-ink: #0f172a;
-  --color-mist: #f1f5f9;
-  --color-line: #dbe3ee;
-  --color-accent: #0f766e;
-  --color-accent-soft: #ccfbf1;
+  --color-ink: var(--ink);
+  --color-mist: var(--mist);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-hero: var(--hero);
+  --color-on-hero: var(--on-hero);
+  --color-chip: var(--chip);
+  --color-chip-text: var(--chip-text);
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.75;
   color: var(--color-ink);
-  background:
-    radial-gradient(circle at top left, #d8f3ef 0%, transparent 42%),
-    linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  background-color: var(--page-bottom);
+  background-image:
+    radial-gradient(circle at top left, var(--page-glow) 0%, transparent 42%),
+    linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%);
+}
+
+h1.font-display {
+  font-size: clamp(2.7rem, 6vw, 3.8rem);
+  font-weight: 560;
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+article,
+header,
+nav,
+button,
+input,
+textarea,
+select {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
 }
 
 #root {
+  position: relative;
   min-height: 100vh;
+}
+
+/* caramel, rose, and gold light drifting behind the pages */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.atmosphere span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.atmosphere span:nth-child(1) {
+  width: 48vw;
+  height: 48vw;
+  min-width: 320px;
+  min-height: 320px;
+  left: -12vw;
+  top: -8vh;
+  background: #c4844a;
+  animation: drift-a 16s ease-in-out infinite alternate;
+}
+
+.atmosphere span:nth-child(2) {
+  width: 40vw;
+  height: 40vw;
+  min-width: 260px;
+  min-height: 260px;
+  right: -10vw;
+  top: 8vh;
+  background: #8d5e3c;
+  animation: drift-b 18s ease-in-out infinite alternate;
+}
+
+.atmosphere span:nth-child(3) {
+  width: 46vw;
+  height: 36vw;
+  min-width: 280px;
+  min-height: 220px;
+  left: 22vw;
+  bottom: -18vh;
+  background: #b08958;
+  animation: drift-c 14s ease-in-out infinite alternate;
+}
+
+.atmosphere span:nth-child(4) {
+  width: 28vw;
+  height: 28vw;
+  min-width: 180px;
+  min-height: 180px;
+  left: 38vw;
+  top: 32vh;
+  background: #d9c2a4;
+  animation: drift-d 20s ease-in-out infinite alternate;
+}
+
+.dark .atmosphere span {
+  opacity: 0.38;
+}
+
+.dark .atmosphere span:nth-child(1) { background: #6b3e24; }
+.dark .atmosphere span:nth-child(2) { background: #4a2e22; }
+.dark .atmosphere span:nth-child(3) { background: #7a5430; }
+.dark .atmosphere span:nth-child(4) { background: #3a261c; }
+
+@keyframes drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(22vw, 16vh, 0) scale(1.2); }
+}
+
+@keyframes drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to { transform: translate3d(-18vw, 22vh, 0) scale(0.86); }
+}
+
+@keyframes drift-c {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(16vw, -20vh, 0) scale(1.18); }
+}
+
+@keyframes drift-d {
+  from { transform: translate3d(-8vw, 4vh, 0) scale(0.9); }
+  to { transform: translate3d(12vw, -10vh, 0) scale(1.15); }
+}
+
+/* soft specks rising like steam, over the page but under the bars */
+.steam {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.steam span {
+  position: absolute;
+  bottom: -8vh;
+  border-radius: 50%;
+  background: #f3e6d4;
+  box-shadow: 0 0 12px 4px rgb(140 96 58 / 0.35);
+  opacity: 0;
+  animation: steam-rise linear infinite;
+}
+
+.dark .steam span {
+  background: #c4a27a;
+  box-shadow: 0 0 12px 4px rgb(90 58 36 / 0.45);
+}
+
+.steam span:nth-child(1) { left: 6%; width: 9px; height: 9px; animation-duration: 17s; animation-delay: -3s; --sway: 30px; }
+.steam span:nth-child(2) { left: 14%; width: 6px; height: 6px; animation-duration: 22s; animation-delay: -11s; --sway: -22px; }
+.steam span:nth-child(3) { left: 24%; width: 12px; height: 12px; animation-duration: 19s; animation-delay: -7s; --sway: 18px; }
+.steam span:nth-child(4) { left: 36%; width: 7px; height: 7px; animation-duration: 24s; animation-delay: -16s; --sway: -28px; }
+.steam span:nth-child(5) { left: 48%; width: 10px; height: 10px; animation-duration: 18s; animation-delay: -5s; --sway: 24px; }
+.steam span:nth-child(6) { left: 58%; width: 6px; height: 6px; animation-duration: 21s; animation-delay: -13s; --sway: -16px; }
+.steam span:nth-child(7) { left: 67%; width: 13px; height: 13px; animation-duration: 20s; animation-delay: -9s; --sway: 20px; }
+.steam span:nth-child(8) { left: 76%; width: 7px; height: 7px; animation-duration: 16s; animation-delay: -2s; --sway: -26px; }
+.steam span:nth-child(9) { left: 84%; width: 11px; height: 11px; animation-duration: 23s; animation-delay: -15s; --sway: 14px; }
+.steam span:nth-child(10) { left: 92%; width: 6px; height: 6px; animation-duration: 18s; animation-delay: -8s; --sway: -18px; }
+.steam span:nth-child(11) { left: 31%; width: 8px; height: 8px; animation-duration: 26s; animation-delay: -19s; --sway: 32px; }
+.steam span:nth-child(12) { left: 71%; width: 8px; height: 8px; animation-duration: 15s; animation-delay: -6s; --sway: -12px; }
+
+@keyframes steam-rise {
+  0% { transform: translate3d(0, 8vh, 0) scale(0.6); opacity: 0; }
+  12% { opacity: 0.55; }
+  78% { opacity: 0.32; }
+  100% { transform: translate3d(var(--sway), -112vh, 0) scale(1.05); opacity: 0; }
+}
+
+a {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.lift {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.lift:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgb(42 28 20 / 0.16);
+}
+
+.lift:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.rise:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgb(42 28 20 / 0.16);
+}
+
+.page-enter {
+  animation: rise-in 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stagger > * {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.14s; }
+.stagger > *:nth-child(3) { animation-delay: 0.23s; }
+.stagger > *:nth-child(4) { animation-delay: 0.32s; }
+.stagger > *:nth-child(n + 5) { animation-delay: 0.4s; }
+
+.menu-pop {
+  transform-origin: bottom right;
+  animation: menu-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

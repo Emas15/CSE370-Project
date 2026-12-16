@@ -99,22 +99,48 @@ WHERE project_id = %s AND skill_id = %s;
 # - project owner ke bad dao (nije nije match na)
 MATCH_COLLABORATORS = """
 SELECT
+  u.user_id, -- collaborator id
+  u.full_name, -- naam
+  u.bio, -- bio
+  u.avatar_url, -- profile photo
+  COUNT(*) AS match_score, -- koto ta skill mileche
+  GROUP_CONCAT(s.skill_name ORDER BY s.skill_name SEPARATOR ', ') AS matched_skills -- mil skill er naam
+FROM PROJECT_SKILL ps -- project er required skills
+JOIN USER_SKILL us
+  ON us.skill_id = ps.skill_id -- same skill_id mane overlap
+JOIN USER u
+  ON u.user_id = us.user_id -- oi skill wala user
+JOIN SKILL s
+  ON s.skill_id = us.skill_id -- skill er naam
+WHERE ps.project_id = %s -- ei project
+  AND u.user_id <> (
+    SELECT user_id FROM PROJECT WHERE project_id = %s
+  ) -- <> mane not equal, owner bad
+GROUP BY u.user_id, u.full_name, u.bio, u.avatar_url -- ek user = ek row
+ORDER BY match_score DESC, u.full_name ASC; -- beshi score age
+"""
+
+# hackathon skill matcher
+# /*SKILLS*/ = %s, %s, ... (router boshay)
+# %s seshe = current user, nijeke bad
+# project chara: user je skill gula pick kore, oigular overlap
+MATCH_HACKATHON = """
+SELECT
   u.user_id,
   u.full_name,
   u.bio,
-  COUNT(*) AS match_score,
-  GROUP_CONCAT(s.skill_name ORDER BY s.skill_name SEPARATOR ', ') AS matched_skills
-FROM PROJECT_SKILL ps
-JOIN USER_SKILL us
-  ON us.skill_id = ps.skill_id
-JOIN USER u
-  ON u.user_id = us.user_id
-JOIN SKILL s
-  ON s.skill_id = us.skill_id
-WHERE ps.project_id = %s
-  AND u.user_id <> (
-    SELECT user_id FROM PROJECT WHERE project_id = %s
-  )
-GROUP BY u.user_id, u.full_name, u.bio
+  u.avatar_url,
+  COUNT(*) AS match_score, -- koto ta dorkar skill milche
+  GROUP_CONCAT(
+    CONCAT(s.skill_name, '|', us.proficiency_level)
+    ORDER BY s.skill_name
+    SEPARATOR ', '
+  ) AS matched_skills
+FROM USER_SKILL us
+JOIN USER u ON u.user_id = us.user_id
+JOIN SKILL s ON s.skill_id = us.skill_id
+WHERE us.skill_id IN (/*SKILLS*/)
+  AND u.user_id <> %s
+GROUP BY u.user_id, u.full_name, u.bio, u.avatar_url
 ORDER BY match_score DESC, u.full_name ASC;
 """

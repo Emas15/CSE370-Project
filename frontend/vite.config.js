@@ -6,5 +6,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
+    // /api ar /uploads frontend er port e. browser ar alada 8002 e jay na.
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:8002', changeOrigin: true },
+      '/uploads': { target: 'http://127.0.0.1:8002', changeOrigin: true },
+    },
   },
 })

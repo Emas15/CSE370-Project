@@ -1,13 +1,26 @@
+// Matcher.jsx = Member 3 — Feature 7 — Collaborator Matcher
+// required skill PROJECT_SKILL e
+// overlap COUNT = match_score
+// owner list e ashe na
+
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   addProjectSkill,
   getAllSkills,
   getProjectMatches,
   getProjects,
+  mediaUrl,
   removeProjectSkill,
 } from '../api'
+import { useAuth } from '../auth'
+import HackathonMatcher from '../components/HackathonMatcher'
+import HelpBoard from '../components/HelpBoard'
+import TechChip from '../components/TechChip'
+import { Notice, btnClass, fieldClass } from '../components/ui.jsx'
 
 export default function Matcher() {
+  const { user } = useAuth()
   const [projects, setProjects] = useState([])
   const [catalog, setCatalog] = useState([])
   const [projectId, setProjectId] = useState('')
@@ -15,51 +28,45 @@ export default function Matcher() {
   const [skillId, setSkillId] = useState('')
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
-  const [loading, setLoading] = useState(true)
+  const [tab, setTab] = useState('collab')
 
   async function loadProjects() {
-    setLoading(true)
-    setError('')
-    try {
-      const [projectList, skills] = await Promise.all([
-        getProjects(),
-        getAllSkills(),
-      ])
-      setProjects(projectList)
-      setCatalog(skills)
-      if (!projectId && projectList.length) {
-        setProjectId(String(projectList[0].project_id))
-      }
-      if (!skillId && skills.length) {
-        setSkillId(String(skills[0].skill_id))
-      }
-    } catch (err) {
-      setError(err.message)
-    } finally {
-      setLoading(false)
-    }
+    const [projectList, skills] = await Promise.all([getProjects(), getAllSkills()])
+    setProjects(projectList)
+    setCatalog(skills)
+    if (!projectId && projectList[0]) setProjectId(String(projectList[0].project_id))
   }
 
-  async function loadMatches(selectedId = projectId) {
-    if (!selectedId) return
+  async function loadMatches(id) {
+    if (!id) return
     setError('')
     try {
-      const data = await getProjectMatches(selectedId)
-      setResult(data)
+      setResult(await getProjectMatches(id))
     } catch (err) {
       setError(err.message)
     }
   }
 
   useEffect(() => {
-    loadProjects()
+    loadProjects().catch((err) => setError(err.message))
   }, [])
 
   useEffect(() => {
     if (projectId) loadMatches(projectId)
   }, [projectId])
 
-  async function handleAddRequiredSkill(e) {
+  const required = result?.required_skills || []
+  const requiredIds = new Set(required.map((s) => s.skill_id))
+  const available = catalog.filter((s) => !requiredIds.has(s.skill_id))
+  const isOwner = result?.project?.user_id === user?.user_id
+  const matches = result?.matches || []
+  const topScore = matches[0]?.match_score || 1
+
+  useEffect(() => {
+    if (available[0]) setSkillId(String(available[0].skill_id))
+  }, [result])
+
+  async function addSkill(e) {
     e.preventDefault()
     setMessage('')
     setError('')
@@ -72,192 +79,152 @@ export default function Matcher() {
     }
   }
 
-  async function handleRemoveRequiredSkill(skill) {
+  async function removeSkill(skill) {
     setMessage('')
     setError('')
     try {
       await removeProjectSkill(projectId, skill.skill_id)
-      setMessage(`${skill.skill_name} removed from required skills`)
+      setMessage(`${skill.skill_name} removed`)
       await loadMatches(projectId)
     } catch (err) {
       setError(err.message)
     }
   }
 
-  const requiredIds = new Set(
-    (result?.required_skills || []).map((s) => s.skill_id),
-  )
-  const availableSkills = catalog.filter((s) => !requiredIds.has(s.skill_id))
-
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <header className="mb-8">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-accent">
-          Member 3 · Feature 7
-        </p>
-        <h1 className="font-display text-4xl font-bold text-ink md:text-5xl">
-          Collaborator Matcher
-        </h1>
-        <p className="mt-3 max-w-2xl text-base text-slate-600">
-          Pick a project. System finds developers who share required skills and
-          ranks them by match score.
-        </p>
-      </header>
+    <div>
+      <h1 className="font-display text-4xl font-bold text-ink">Matcher</h1>
+      <p className="mt-4 mb-8 max-w-2xl text-base text-muted">
+        Collaborator ranking stays on its own tab. Plans, hackathon skills, and other people’s plans are separate.
+      </p>
+      <div className="mb-6 flex flex-wrap gap-2">
+        {[
+          ['collab', 'Collaborator matcher'],
+          ['plan', 'Project plan'],
+          ['hackathon', 'Skill matcher for hackathon'],
+          ['contribute', 'Contribute'],
+        ].map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setTab(id)}
+            className={`lift rounded-full px-4 py-1.5 text-sm font-semibold ${
+              tab === id ? 'bg-ink text-card' : 'bg-card text-muted'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {tab === 'plan' && <HelpBoard scope="mine" />}
+      {tab === 'hackathon' && <HackathonMatcher />}
+      {tab === 'contribute' && <HelpBoard scope="others" />}
+      {tab === 'collab' && (
+      <>
+      <p className="mb-4 max-w-2xl text-sm text-muted">
+        Pick a project. People who share its required skills are ranked by how many skills overlap. The owner is skipped.
+      </p>
+      <Notice message={message} error={error} />
 
-      {message && (
-        <p className="mb-4 rounded-xl border border-teal-200 bg-accent-soft px-4 py-3 text-sm text-teal-900">
-          {message}
-        </p>
-      )}
-      {error && (
-        <p className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
-          {error}
-        </p>
-      )}
-
-      <section className="mb-6 rounded-2xl border border-line bg-white p-5 shadow-sm">
-        <label className="mb-2 block text-sm font-medium text-slate-700">
-          Choose project
-        </label>
-        <select
-          className="w-full rounded-xl border border-line bg-white px-3 py-2.5 outline-none focus:border-accent"
-          value={projectId}
-          onChange={(e) => setProjectId(e.target.value)}
-          disabled={loading || !projects.length}
-        >
-          {projects.map((p) => (
-            <option key={p.project_id} value={p.project_id}>
-              {p.title} (owner: {p.owner_name})
-            </option>
-          ))}
-        </select>
-        {result?.project && (
-          <p className="mt-3 text-sm text-slate-600">
-            {result.project.description || 'No description'}
-          </p>
-        )}
+      <section className="mb-6">
+        <h2 className="mb-3 font-display text-2xl font-semibold">Choose a project</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {projects.map((project) => {
+            const selected = String(project.project_id) === String(projectId)
+            return (
+              <button
+                key={project.project_id}
+                type="button"
+                onClick={() => setProjectId(String(project.project_id))}
+                className={`rounded-2xl border p-4 text-left shadow-sm ${
+                  selected ? 'border-accent bg-accent-soft' : 'border-line bg-card'
+                }`}
+              >
+                <p className="font-semibold text-ink">{project.title}</p>
+                <p className="text-xs text-muted">{project.owner_name}</p>
+                <p className="mt-2 line-clamp-2 text-sm text-muted">{project.description}</p>
+              </button>
+            )
+          })}
+        </div>
       </section>
 
-      <section className="mb-6 rounded-2xl border border-line bg-white p-5 shadow-sm">
-        <h2 className="mb-1 font-display text-2xl font-semibold text-ink">
-          Required skills
-        </h2>
-        <p className="mb-4 text-sm text-slate-500">
-          Saved in PROJECT_SKILL. Matcher uses these skills for overlap.
-        </p>
-
-        {result?.required_skills?.length ? (
-          <ul className="mb-4 flex flex-wrap gap-2">
-            {result.required_skills.map((skill) => (
-              <li
-                key={skill.skill_id}
-                className="flex items-center gap-2 rounded-full border border-line bg-mist px-3 py-1.5 text-sm"
-              >
-                <span className="font-medium text-ink">{skill.skill_name}</span>
-                <button
-                  type="button"
-                  onClick={() => handleRemoveRequiredSkill(skill)}
-                  className="text-xs font-semibold text-rose-700"
-                >
+      <section className="mb-6 rounded-2xl border border-line bg-card p-5 shadow-sm">
+        <h2 className="font-display text-2xl font-semibold">Required skills</h2>
+        <ul className="mt-3 flex flex-wrap gap-3">
+          {required.map((skill) => (
+            <li key={skill.skill_id} className="flex items-center gap-3">
+              <TechChip name={skill.skill_name} />
+              {isOwner && (
+                <button type="button" className="text-xs font-semibold text-rose-700" onClick={() => removeSkill(skill)}>
                   Remove
                 </button>
-              </li>
-            ))}
-          </ul>
+              )}
+            </li>
+          ))}
+          {!required.length && <p className="text-sm text-muted">No required skills yet.</p>}
+        </ul>
+        {isOwner ? (
+          <form onSubmit={addSkill} className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]">
+            <select className={fieldClass} value={skillId} onChange={(e) => setSkillId(e.target.value)}>
+              {available.map((s) => (
+                <option key={s.skill_id} value={s.skill_id}>{s.skill_name}</option>
+              ))}
+            </select>
+            <button className={btnClass} type="submit" disabled={!available.length}>Add required skill</button>
+          </form>
         ) : (
-          <p className="mb-4 text-sm text-slate-500">
-            No required skills yet. Add one below.
-          </p>
+          <p className="mt-3 text-sm text-muted">Only the project owner can change required skills.</p>
         )}
-
-        <form
-          onSubmit={handleAddRequiredSkill}
-          className="grid gap-3 sm:grid-cols-[1fr_auto]"
-        >
-          <select
-            className="rounded-xl border border-line bg-white px-3 py-2.5 outline-none focus:border-accent"
-            value={skillId}
-            onChange={(e) => setSkillId(e.target.value)}
-            disabled={!availableSkills.length}
-          >
-            {availableSkills.length ? (
-              availableSkills.map((s) => (
-                <option key={s.skill_id} value={s.skill_id}>
-                  {s.category ? `${s.category}: ` : ''}
-                  {s.skill_name}
-                </option>
-              ))
-            ) : (
-              <option value="">All catalog skills already required</option>
-            )}
-          </select>
-          <button
-            type="submit"
-            disabled={!availableSkills.length}
-            className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
-          >
-            Add required skill
-          </button>
-        </form>
       </section>
 
-      <section className="rounded-2xl border border-line bg-white p-5 shadow-sm">
-        <div className="mb-4 flex items-end justify-between gap-3">
-          <div>
-            <h2 className="font-display text-2xl font-semibold text-ink">
-              Ranked collaborators
-            </h2>
-            <p className="text-sm text-slate-500">
-              JOIN + COUNT(*) AS match_score + GROUP BY + ORDER BY
-            </p>
-          </div>
-          <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-slate-600">
-            {result?.matches?.length || 0} matches
-          </span>
-        </div>
-
-        {result?.matches?.length ? (
-          <ul className="space-y-3">
-            {result.matches.map((person, index) => (
-              <li
-                key={person.user_id}
-                className="rounded-xl border border-line bg-mist/60 p-4"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      Rank #{index + 1}
-                    </p>
-                    <p className="font-display text-xl font-semibold text-ink">
-                      {person.full_name}
-                    </p>
-                    <p className="mt-1 text-sm text-slate-600">
-                      {person.bio || 'No bio'}
-                    </p>
-                    <p className="mt-2 text-sm text-slate-700">
-                      <span className="font-medium">Matched skills:</span>{' '}
-                      {person.matched_skills}
-                    </p>
+      <section className="space-y-3">
+        <h2 className="font-display text-2xl font-semibold">Ranked collaborators</h2>
+        {matches.map((person, index) => {
+          const skills = (person.matched_skills || '').split(',').map((s) => s.trim()).filter(Boolean)
+          const width = Math.max(8, Math.round((Number(person.match_score) / Number(topScore)) * 100))
+          return (
+            <article key={person.user_id} className="rounded-2xl border border-line bg-card p-4 shadow-sm">
+              <div className="flex items-start gap-3">
+                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold ${
+                  index < 3 ? 'bg-accent text-on-accent' : 'bg-mist text-muted'
+                }`}>
+                  {index + 1}
+                </span>
+                {person.avatar_url ? (
+                  <img src={mediaUrl(person.avatar_url)} alt="" className="h-12 w-12 rounded-full object-cover" />
+                ) : (
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-mist text-lg font-bold text-ink">
+                    {person.full_name.slice(0, 1)}
+                  </span>
+                )}
+                <div className="min-w-0 flex-1">
+                  <Link to={`/u/${person.user_id}`} className="font-display text-xl font-semibold text-ink">
+                    {person.full_name}
+                  </Link>
+                  <p className="text-sm text-muted">{person.bio || 'No bio'}</p>
+                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-mist">
+                    <div className="h-full rounded-full bg-accent" style={{ width: `${width}%` }} />
                   </div>
-                  <div className="rounded-2xl bg-accent px-4 py-3 text-center text-white">
-                    <p className="text-xs uppercase tracking-wide opacity-80">
-                      Score
-                    </p>
-                    <p className="font-display text-3xl font-bold">
-                      {person.match_score}
-                    </p>
+                  <p className="mt-1 text-xs font-semibold text-accent">{person.match_score} skill overlap</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {skills.map((skill) => (
+                      <TechChip key={skill} name={skill} />
+                    ))}
                   </div>
                 </div>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-slate-500">
-            No collaborators matched yet. Add required skills that other users
-            also have.
+              </div>
+            </article>
+          )
+        })}
+        {!matches.length && (
+          <p className="rounded-2xl border border-dashed border-line bg-card px-4 py-8 text-center text-sm text-muted">
+            No matches yet. Add required skills that other people also have.
           </p>
         )}
       </section>
+      </>
+      )}
     </div>
   )
 }

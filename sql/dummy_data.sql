@@ -3,11 +3,12 @@
 
 USE devbook;
 
--- 3 demo users. password_hash values are fake placeholders.
-INSERT INTO USER (user_id, full_name, email, password_hash, bio, github_url, created_at) VALUES
-(1, 'Ayesha Rahman', 'ayesha@devbook.test', 'hash_ayesha_demo', 'Backend developer. Loves SQL and APIs.', 'https://github.com/ayesha-demo', '2026-11-01 10:00:00'),
-(2, 'Rafiul Islam',  'rafiul@devbook.test',  'hash_rafiul_demo',  'Frontend developer. React and UI.',     'https://github.com/rafiul-demo',  '2026-11-02 11:00:00'),
-(3, 'Nabila Chowdhury','nabila@devbook.test','hash_nabila_demo', 'Full-stack student. CSE370 project.',    'https://github.com/nabila-demo',  '2026-11-03 12:00:00');
+-- 3 demo users. password for all three is devbook123
+-- hash = salt $ pbkdf2_sha256 (see backend/app/security.py)
+INSERT INTO USER (user_id, full_name, email, password_hash, bio, github_url, linkedin_url, facebook_url, created_at) VALUES
+(1, 'Ayesha Rahman', 'ayesha@devbook.test', 'a1b2c3d4e5f60718$12bf6da917f0c3a936e435a16a9290cde32a1995d08946325a726c7ca67e5ffb', 'Backend developer. Loves SQL and APIs.', 'https://github.com', 'https://www.linkedin.com', 'https://www.facebook.com', '2026-11-01 10:00:00'),
+(2, 'Rafiul Islam',  'rafiul@devbook.test',  'b2c3d4e5f6071829$19f4a80f31503b3bd4ff3fed9ab9918a63d68d15cd72b109aab24f23c42470ce',  'Frontend developer. React and UI.',     'https://github.com', 'https://www.linkedin.com', 'https://www.facebook.com', '2026-11-02 11:00:00'),
+(3, 'Nabila Chowdhury','nabila@devbook.test','c3d4e5f60718293a$04650067f0ff9b9ca5bafe58f11c1dcfdc599d34a54ede1b9776c589440e8425', 'Full-stack student. CSE370 project.',    'https://github.com', 'https://www.linkedin.com', 'https://www.facebook.com', '2026-11-03 12:00:00');
 
 INSERT INTO DEVELOPER (user_id, experience_level, availability_status) VALUES
 (1, 'Mid',    'Available'),
@@ -86,23 +87,31 @@ INSERT INTO STORY (story_id, title, created_at, updated_at, project_id, user_id)
 (1, 'How DevBook started', '2026-11-20 18:00:00', '2026-11-21 09:30:00', 1, 1),
 (2, 'Campus Mart launch notes', '2026-10-25 14:00:00', '2026-10-25 14:00:00', 2, 2);
 
-INSERT INTO POST (post_id, content, created_at, user_id, project_id, story_id) VALUES
-(1, 'Working on DevBook ER and schema this week.', '2026-12-01 10:00:00', 1, 1, NULL),
-(2, 'Wrote a short story about how DevBook started.', '2026-12-02 12:00:00', 1, 1, 1),
-(3, 'Campus Mart is live. Feedback welcome.', '2026-12-03 15:00:00', 2, 2, 2),
-(4, 'Looking for SQL study partners.', '2026-12-04 09:00:00', 3, NULL, NULL);
+INSERT INTO POST (post_id, title, content, inspiration, solution, created_at, user_id, project_id, story_id) VALUES
+(1, 'Schema week on DevBook', 'Working on DevBook ER and schema this week.', 'We needed one diagram the whole group could explain.', 'Mapped each Chen relationship to its own table, then checked the foreign keys.', '2026-12-01 10:00:00', 1, 1, 1),
+(2, 'How DevBook started', 'Wrote a short story about how DevBook started.', 'Class projects were scattered across chats.', 'Turned the idea into a portfolio, a feed, and a skill matcher.', '2026-12-02 12:00:00', 1, 1, 1),
+(3, 'Campus Mart is live', 'Campus Mart is live. Feedback welcome.', 'Students had no simple place to sell used books.', 'Built a small React shop and deployed the demo.', '2026-12-03 15:00:00', 2, 2, 2);
 
 INSERT INTO REACTS (user_id, post_id, reaction_type) VALUES
 (2, 1, 'like'),
 (3, 1, 'love'),
 (2, 2, 'like'),
-(1, 3, 'like'),
-(1, 4, 'like');
+(1, 3, 'like');
 
 INSERT INTO COMMENT (comment_id, content, created_at, post_id, user_id) VALUES
 (1, 'ER diagram looks clean.', '2026-12-01 11:00:00', 1, 2),
-(2, 'Need help with JOIN queries too.', '2026-12-04 10:15:00', 4, 1),
 (3, 'Nice launch.', '2026-12-03 16:00:00', 3, 3);
+
+-- help request matcher page e. feed e "looking for" post na
+INSERT INTO COLLAB_REQUEST (request_id, title, details, kind, created_at, user_id, project_id) VALUES
+(1, 'Planning a SQL practice tool', 'I want to build a small tool for JOIN practice. Looking for people who want to help.', 'plan', '2026-12-04 09:00:00', 3, NULL),
+(2, 'Planning a notes app for class', 'I want to build a small notes app. Looking for people who want to help shape it.', 'plan', '2026-12-05 11:00:00', 2, NULL);
+
+INSERT INTO COLLAB_REQUEST_SKILL (request_id, skill_id) VALUES
+(1, 2);
+
+INSERT INTO COLLAB_COMMENT (comment_id, content, created_at, request_id, user_id) VALUES
+(1, 'I am interested. I can help with JOIN queries.', '2026-12-04 10:15:00', 1, 1);
 
 INSERT INTO FOLLOWS (follower_id, following_id, since) VALUES
 (2, 1, '2026-11-15 10:00:00'),

@@ -1,5 +1,7 @@
 """
-queries/skills.py = Feature 1 er RAW SQL gulo
+queries/skills.py = Member 1 — Feature 1 — Skill Portfolio
+
+RAW SQL.
 
 Important:
 - Ekhane normal SQL-i ache

@@ -1,5 +1,5 @@
 """
-routers/skills.py = Feature 1 API routes
+routers/skills.py = Member 1 — Feature 1 — Skill Portfolio
 
 Website request ashle ei file SQL chalay.
 
@@ -8,13 +8,16 @@ Main kaaj:
 - profile e skill add
 - proficiency update
 - skill remove
+- add korle 2 point (Feature 8)
 """
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from app.db import get_cursor
+from app.points_helper import award_points
 from app.queries import skills as q
+from app.security import get_current_user_id
 
 # shob skill routes /api/... er niche
 router = APIRouter(prefix="/api", tags=["Skill Portfolio"])
@@ -80,8 +83,14 @@ def _resolve_skill(cursor, body: AddSkillBody):
     return {"skill_id": new_id, "skill_name": name}
 
 
+def _only_me(me: int, user_id: int):
+    # onno manush er skill edit kora jabe na
+    if me != user_id:
+        raise HTTPException(status_code=403, detail="You can only edit your own skills")
+
+
 @router.get("/skills")
-def list_all_skills():
+def list_all_skills(me: int = Depends(get_current_user_id)):
     # GET /api/skills
     # full skill catalog ferot dao (dropdown er jonno)
     with get_cursor() as (_conn, cursor):
@@ -90,7 +99,7 @@ def list_all_skills():
 
 
 @router.get("/users/{user_id}/skills")
-def list_user_skills(user_id: int):
+def list_user_skills(user_id: int, me: int = Depends(get_current_user_id)):
     # GET /api/users/1/skills
     # oi user er profile skills dekhaw
     with get_cursor() as (_conn, cursor):
@@ -112,7 +121,7 @@ def list_user_skills(user_id: int):
 
 
 @router.post("/users/{user_id}/skills", status_code=201)
-def add_user_skill(user_id: int, body: AddSkillBody):
+def add_user_skill(user_id: int, body: AddSkillBody, me: int = Depends(get_current_user_id)):
     """
     POST /api/users/1/skills
 
@@ -122,6 +131,7 @@ def add_user_skill(user_id: int, body: AddSkillBody):
     {"skill_name": "GraphQL", "proficiency_level": "Beginner"}
     """
     _check_proficiency(body.proficiency_level)
+    _only_me(me, user_id)
 
     with get_cursor() as (_conn, cursor):
         # 1) user check
@@ -146,6 +156,8 @@ def add_user_skill(user_id: int, body: AddSkillBody):
             q.ADD_USER_SKILL,
             (user_id, skill_id, body.proficiency_level),
         )
+        # Feature 8: skill add e 2 point. edit e na.
+        award_points(cursor, user_id, 2, "Added a skill")
 
         return {
             "message": "Skill added",
@@ -157,10 +169,16 @@ def add_user_skill(user_id: int, body: AddSkillBody):
 
 
 @router.put("/users/{user_id}/skills/{skill_id}")
-def update_user_skill(user_id: int, skill_id: int, body: UpdateSkillBody):
+def update_user_skill(
+    user_id: int,
+    skill_id: int,
+    body: UpdateSkillBody,
+    me: int = Depends(get_current_user_id),
+):
     # PUT /api/users/1/skills/3
-    # sudhu proficiency_level update
+    # sudhu proficiency_level update, point barbe na
     _check_proficiency(body.proficiency_level)
+    _only_me(me, user_id)
 
     with get_cursor() as (_conn, cursor):
         cursor.execute(q.GET_USER_SKILL, (user_id, skill_id))
@@ -184,9 +202,10 @@ def update_user_skill(user_id: int, skill_id: int, body: UpdateSkillBody):
 
 
 @router.delete("/users/{user_id}/skills/{skill_id}")
-def delete_user_skill(user_id: int, skill_id: int):
+def delete_user_skill(user_id: int, skill_id: int, me: int = Depends(get_current_user_id)):
     # DELETE /api/users/1/skills/3
-    # profile theke skill remove
+    # profile theke skill remove, point kombe na
+    _only_me(me, user_id)
     with get_cursor() as (_conn, cursor):
         cursor.execute(q.GET_USER_SKILL, (user_id, skill_id))
         if not cursor.fetchone():

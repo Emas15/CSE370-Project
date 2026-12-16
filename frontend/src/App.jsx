@@ -1,46 +1,54 @@
-import { NavLink, BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import Matcher from './pages/Matcher'
-import Posts from './pages/Posts'
-import SkillPortfolio from './pages/SkillPortfolio'
+// App.jsx = page routes
+// login chara feature page e dhukte dey na
 
-const linkClass = ({ isActive }) =>
-  `rounded-full px-3 py-1.5 text-sm font-medium ${
-    isActive
-      ? 'bg-accent text-white'
-      : 'bg-mist text-slate-700 hover:bg-slate-200'
-  }`
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { useAuth } from './auth'
+import Shell from './components/Shell'
+import Analytics from './pages/Analytics'
+import Developers from './pages/Developers'
+import Feed from './pages/Feed'
+import Landing from './pages/Landing'
+import Leaderboard from './pages/Leaderboard'
+import Login from './pages/Login'
+import Matcher from './pages/Matcher'
+import Profile from './pages/Profile'
+import ProjectDetail from './pages/ProjectDetail'
+import Projects from './pages/Projects'
+import Signup from './pages/Signup'
+
+function Gate({ children }) {
+  const { user, ready } = useAuth()
+  if (!ready) {
+    return <div className="grid min-h-screen place-items-center text-sm text-muted">Loading devBook…</div>
+  }
+  if (!user) return <Navigate to="/login" replace />
+  return <Shell>{children}</Shell>
+}
+
+function Guest({ children }) {
+  const { user, ready } = useAuth()
+  const { pathname } = useLocation()
+  if (!ready) return null
+  if (user) return <Navigate to="/feed" replace />
+  return <div key={pathname} className="page-enter">{children}</div>
+}
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <div className="min-h-screen">
-        <nav className="border-b border-line bg-white/70 backdrop-blur">
-          <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-            <div>
-              <p className="font-display text-xl font-bold text-ink">devBook</p>
-              <p className="text-xs text-slate-500">CSE370 project</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <NavLink to="/skills" className={linkClass}>
-                Skills
-              </NavLink>
-              <NavLink to="/posts" className={linkClass}>
-                Posts
-              </NavLink>
-              <NavLink to="/matcher" className={linkClass}>
-                Matcher
-              </NavLink>
-            </div>
-          </div>
-        </nav>
-
-        <Routes>
-          <Route path="/" element={<Navigate to="/matcher" replace />} />
-          <Route path="/skills" element={<SkillPortfolio />} />
-          <Route path="/posts" element={<Posts />} />
-          <Route path="/matcher" element={<Matcher />} />
-        </Routes>
-      </div>
-    </BrowserRouter>
+    <Routes>
+      <Route path="/" element={<Guest><Landing /></Guest>} />
+      <Route path="/login" element={<Guest><Login /></Guest>} />
+      <Route path="/signup" element={<Guest><Signup /></Guest>} />
+      <Route path="/feed" element={<Gate><Feed /></Gate>} />
+      <Route path="/developers" element={<Gate><Developers /></Gate>} />
+      <Route path="/search" element={<Navigate to="/developers" replace />} />
+      <Route path="/projects" element={<Gate><Projects /></Gate>} />
+      <Route path="/projects/:projectId" element={<Gate><ProjectDetail /></Gate>} />
+      <Route path="/matcher" element={<Gate><Matcher /></Gate>} />
+      <Route path="/leaderboard" element={<Gate><Leaderboard /></Gate>} />
+      <Route path="/analytics" element={<Gate><Analytics /></Gate>} />
+      <Route path="/u/:userId" element={<Gate><Profile /></Gate>} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
