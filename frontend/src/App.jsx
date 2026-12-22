@@ -7,6 +7,7 @@ import Shell from './components/Shell'
 import Analytics from './pages/Analytics'
 import Developers from './pages/Developers'
 import Feed from './pages/Feed'
+import BrandLogo from './components/BrandLogo'
 import Landing from './pages/Landing'
 import Leaderboard from './pages/Leaderboard'
 import Login from './pages/Login'
@@ -21,7 +22,14 @@ function Gate({ children }) {
   const { user, ready } = useAuth()
   // token check shesh na hole loading
   if (!ready) {
-    return <div className="grid min-h-screen place-items-center text-sm text-muted">Loading devBook…</div>
+    return (
+      <div className="grid min-h-screen place-items-center">
+        <div className="text-center">
+          <BrandLogo className="mx-auto h-14 w-auto" />
+          <p className="mt-3 text-sm text-muted">Loading devBook…</p>
+        </div>
+      </div>
+    )
   }
   // login na thakle login page
   if (!user) return <Navigate to="/login" replace />

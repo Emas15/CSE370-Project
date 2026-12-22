@@ -2,8 +2,9 @@
 // niche icon navbar. phone e joto dhore sheta, baki More e.
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth'
+import BrandLogo from './BrandLogo'
 import ThemeToggle from './ThemeToggle'
 
 // niche navbar er page list. profile alada, user id diye
@@ -169,7 +170,9 @@ export default function Shell({ children }) {
     <div className="min-h-screen pb-24">
       <header className="sticky top-0 z-20 border-b border-line bg-card/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3">
-          <p className="shrink-0 font-display text-xl font-bold text-ink">devBook</p>
+          <Link to="/feed" className="shrink-0" aria-label="devBook feed">
+            <BrandLogo className="h-10 w-auto" />
+          </Link>
           <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
             <button type="button" onClick={logout} className="text-sm font-semibold text-muted">

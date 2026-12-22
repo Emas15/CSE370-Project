@@ -4,6 +4,7 @@
 
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import BrandLogo from '../components/BrandLogo'
 import './Landing.css'
 
 function Arrow() {
@@ -25,12 +26,7 @@ export default function Landing() {
     <main className="home">
       <header className="home-top">
         <Link className="home-brand" to="/" aria-label="devBook home">
-          <span className="home-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m8 5-6 7 6 7M16 5l6 7-6 7M14 4l-4 16" />
-            </svg>
-          </span>
-          <span>devBook</span>
+          <BrandLogo className="home-logo" tone="light" />
         </Link>
         <div className="home-auth">
           <Link className="home-btn home-btn-primary" to="/signup">
@@ -104,7 +100,7 @@ export default function Landing() {
           <div className="home-laptop">
             <div className="home-screen">
               <div className="home-screen-top"><i /><i /><i /><span>DEVBOOK / WORKSPACE</span></div>
-              <div className="home-screen-logo"><b>&lt;/&gt;</b> devBook</div>
+              <div className="home-screen-logo"><BrandLogo className="home-screen-logo-img" tone="dark" /></div>
               <div className="home-screen-lines"><span /><span /><span /></div>
             </div>
           </div>
@@ -144,7 +140,10 @@ export default function Landing() {
       </section>
 
       <footer className="home-foot">
-        <strong>Good work grows when it’s shared.</strong>
+        <div className="home-foot-brand">
+          <BrandLogo className="home-foot-logo" tone="light" />
+          <strong>Good work grows when it’s shared.</strong>
+        </div>
         <div><span>Portfolio</span><span>Community</span><span>Collaboration</span><span>devBook · CSE370</span></div>
       </footer>
     </main>

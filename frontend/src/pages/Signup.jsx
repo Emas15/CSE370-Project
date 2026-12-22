@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth'
+import BrandLogo from '../components/BrandLogo'
 import ThemeToggle from '../components/ThemeToggle'
 import { btnClass, fieldClass } from '../components/ui.jsx'
 
@@ -46,6 +47,9 @@ export default function Signup() {
       <div className="mb-4 flex justify-end">
         <ThemeToggle />
       </div>
+      <Link to="/" className="mb-5 flex justify-center" aria-label="devBook home">
+        <BrandLogo className="h-16 w-auto" />
+      </Link>
       <div className="w-full rounded-3xl border border-line bg-card p-8 shadow-sm">
         <p className="font-display text-3xl font-bold text-ink">Create account</p>
         <form onSubmit={submit} className="mt-6 space-y-3">
