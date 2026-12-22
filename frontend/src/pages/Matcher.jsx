@@ -41,6 +41,7 @@ export default function Matcher() {
     if (!id) return
     setError('')
     try {
+      // required skill + overlap onujayi ranked collaborator
       setResult(await getProjectMatches(id))
     } catch (err) {
       setError(err.message)

@@ -1,4 +1,6 @@
--- DevBook database structure
+-- database_creation.sql = table structure
+-- Age ei file, tarpor dummy_data.sql
+-- Ei file chalale purono devbook database muche jay
 -- Run this file first in MySQL / phpMyAdmin.
 -- Then run dummy_data.sql
 
@@ -7,7 +9,7 @@ CREATE DATABASE devbook;
 
 USE devbook;
 
--- USER: developer account
+-- USER: developer account. login er email + password_hash ekhane
 CREATE TABLE USER (
   user_id        INT AUTO_INCREMENT PRIMARY KEY,
   full_name      VARCHAR(100) NOT NULL,
@@ -48,7 +50,7 @@ CREATE TABLE SKILL (
   category    VARCHAR(50)
 );
 
--- has: USER M:N SKILL, with proficiency_level
+-- has: USER M:N SKILL, with proficiency_level. Feature 1 skill portfolio
 CREATE TABLE USER_SKILL (
   user_id            INT NOT NULL,
   skill_id           INT NOT NULL,
@@ -62,7 +64,7 @@ CREATE TABLE USER_SKILL (
     ON DELETE CASCADE
 );
 
--- owns: USER 1:N PROJECT (every project belongs to one user)
+-- owns: USER 1:N PROJECT. Feature 2. prottek project ekjon er
 CREATE TABLE PROJECT (
   project_id    INT AUTO_INCREMENT PRIMARY KEY,
   title         VARCHAR(150) NOT NULL,
@@ -117,8 +119,8 @@ CREATE TABLE STORY (
     ON DELETE CASCADE
 );
 
--- writes: USER 1:N POST
--- refers_proj / refers_story: a post may optionally link a project or story
+-- writes: USER 1:N POST. Feature 4 feed
+-- refers_proj / refers_story: post e optional project ba story link
 CREATE TABLE POST (
   post_id      INT AUTO_INCREMENT PRIMARY KEY,
   title        VARCHAR(150),
@@ -244,7 +246,7 @@ CREATE TABLE COLLAB_COMMENT (
     ON DELETE CASCADE
 );
 
--- follows: USER M:N USER, with since
+-- follows: USER M:N USER. Feature 6. nije ke follow kora jay na
 CREATE TABLE FOLLOWS (
   follower_id   INT NOT NULL,
   following_id  INT NOT NULL,
@@ -260,8 +262,8 @@ CREATE TABLE FOLLOWS (
     CHECK (follower_id <> following_id)
 );
 
--- earns: POINT_HISTORY is a weak entity
--- history_no is the partial key, user_id comes from USER
+-- earns: POINT_HISTORY weak entity. Feature 8
+-- history_no = partial key, user_id USER theke. total = SUM(points)
 CREATE TABLE POINT_HISTORY (
   user_id      INT NOT NULL,
   history_no   INT NOT NULL,

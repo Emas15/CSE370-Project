@@ -21,6 +21,7 @@ export default function PostCard({ post, me, projects, onChanged }) {
     projectId: post.project_id ? String(post.project_id) : '',
     imageUrl: post.image_url || '',
   })
+  // nijer post hole edit/delete dekhay
   const mine = me?.user_id === post.user_id
 
   function set(key, value) {

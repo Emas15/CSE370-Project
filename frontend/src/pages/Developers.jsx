@@ -15,6 +15,7 @@ export default function Developers() {
   async function run(text) {
     setError('')
     try {
+      // faka hole sobai. text dile naam / skill / tech stack e khuje
       setPeople(await searchDevelopers(text))
     } catch (err) {
       setError(err.message)
@@ -22,6 +23,7 @@ export default function Developers() {
   }
 
   useEffect(() => {
+    // prothome sob developer
     run('')
   }, [])
 

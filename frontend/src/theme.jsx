@@ -27,6 +27,7 @@ export function ThemeProvider({ children }) {
   }, [theme])
 
   function toggle() {
+    // dark hole light, light hole dark
     setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
   }
 

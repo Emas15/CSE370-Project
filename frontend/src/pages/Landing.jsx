@@ -3,6 +3,7 @@
 import { Link } from 'react-router-dom'
 import ThemeToggle from '../components/ThemeToggle'
 
+// 9 ta feature 3 ta group e. landing e sudhu list, DB call nai
 const groups = [
   {
     title: 'Portfolio & discovery',

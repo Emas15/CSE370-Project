@@ -1,4 +1,5 @@
--- DevBook dummy data for demo / show
+-- dummy_data.sql = demo user, skill, project, post
+-- Age database_creation.sql. Ei file e password hash ache, public e care kore
 -- Run database_creation.sql first, then this file.
 
 USE devbook;

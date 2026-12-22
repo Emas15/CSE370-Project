@@ -5,6 +5,7 @@ import { mediaUrl } from '../api'
 import { emojiFor } from './ReactionBar'
 import TechChip from './TechChip'
 
+// card click korle /projects/:id detail page
 export default function ProjectCard({ project }) {
   return (
     <Link

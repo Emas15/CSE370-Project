@@ -14,6 +14,7 @@ export default function Leaderboard() {
   const [error, setError] = useState('')
 
   useEffect(() => {
+    // rank list, amar point history, ar badge ladder ekshathe
     Promise.all([getLeaderboard(), getMyPoints(), getBadges()])
       .then(([board, points, ladder]) => {
         setRows(board)

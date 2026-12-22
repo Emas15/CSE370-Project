@@ -34,6 +34,7 @@ export default function HackathonMatcher() {
     e.preventDefault()
     setError('')
     try {
+      // project chara skill list pathay. nijeke bad diye rank kore
       const data = await matchHackathon(picked.map((skill) => skill.skill_id))
       setMatches(data.matches || [])
       setAsked(data.asked || picked.length)

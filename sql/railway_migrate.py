@@ -1,6 +1,9 @@
 """
-One-time helper: load schema + dummy data into Railway MySQL via local tunnel.
-Usage (tunnel already open on 3307):
+railway_migrate.py = ekbar Railway MySQL e schema + dummy data dhukay
+
+Feature na. Live site deploy er por data na thakle ei script.
+Tunnel 127.0.0.1:3307 e khola thakte hobe.
+Usage:
   python sql/railway_migrate.py
 """
 
@@ -32,6 +35,8 @@ RESERVED = [
 
 
 def adapt_sql(raw: str) -> str:
+    # local SQL devbook naam e. Railway database naam railway
+    # USER reserved word, tai backtick lagbe
     raw = re.sub(
         r"DROP DATABASE IF EXISTS devbook;\s*CREATE DATABASE devbook;\s*",
         "",

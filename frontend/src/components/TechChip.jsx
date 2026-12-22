@@ -41,6 +41,7 @@ function logoUrls(slug) {
 }
 
 export default function TechChip({ name }) {
+  // naam map e thakle brand logo, naile prothom letter
   const slug = SLUGS[String(name || '').trim().toLowerCase()]
   const [source, setSource] = useState(0)
   const urls = slug ? logoUrls(slug) : []

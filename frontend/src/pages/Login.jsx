@@ -26,9 +26,11 @@ export default function Login() {
     setBusy(true)
     setError('')
     try {
+      // email+password API te jay. thik hole token save, feed e
       await login(email, password)
       navigate('/feed')
     } catch (err) {
+      // backend na cholle "Request failed", password vul hole onno message
       setError(err.message)
     } finally {
       setBusy(false)

@@ -25,6 +25,7 @@ export function Notice({ message, error }) {
   )
 }
 
+// DB timestamp ke local date-time text e
 export function when(value) {
   if (!value) return ''
   const date = new Date(value)

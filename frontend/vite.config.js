@@ -1,3 +1,5 @@
+// vite.config.js = local dev server
+// port 5173. 5174 e o chole jodi 5173 busy thake
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'

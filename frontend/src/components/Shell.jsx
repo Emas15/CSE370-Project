@@ -6,6 +6,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth'
 import ThemeToggle from './ThemeToggle'
 
+// niche navbar er page list. profile alada, user id diye
 const links = [
   { to: '/feed', label: 'Feed', icon: 'feed' },
   { to: '/developers', label: 'Developers', icon: 'people' },

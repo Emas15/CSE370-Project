@@ -61,6 +61,7 @@ export default function Profile() {
   async function load() {
     setError('')
     try {
+      // profile, skill, project, post, follow list ekshathe
       const [person, skillData, allSkills, projectRows, postRows, postOptions, followerRows, followingRows] = await Promise.all([
         getProfile(userId),
         getUserSkills(userId),
@@ -126,6 +127,7 @@ export default function Profile() {
     setMessage('')
     setError('')
     try {
+      // Feature 6: follow e 1 point, unfollow e point kombe na
       if (profile.is_following) {
         await unfollowUser(profile.user_id)
         setMessage('Unfollowed')

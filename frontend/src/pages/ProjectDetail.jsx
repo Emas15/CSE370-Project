@@ -21,6 +21,7 @@ export default function ProjectDetail() {
   async function load() {
     setError('')
     try {
+      // project detail ar comment ekshathe
       const [item, thread] = await Promise.all([
         getProject(projectId),
         getProjectComments(projectId),
@@ -39,6 +40,7 @@ export default function ProjectDetail() {
   async function remove() {
     setError('')
     try {
+      // sudhu owner dekhte pay. delete e point kombe na
       await deleteProject(project.project_id)
       window.location.assign('/projects')
     } catch (err) {

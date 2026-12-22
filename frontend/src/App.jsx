@@ -16,15 +16,20 @@ import ProjectDetail from './pages/ProjectDetail'
 import Projects from './pages/Projects'
 import Signup from './pages/Signup'
 
+// login chara feature page e dhukte dey na
 function Gate({ children }) {
   const { user, ready } = useAuth()
+  // token check shesh na hole loading
   if (!ready) {
     return <div className="grid min-h-screen place-items-center text-sm text-muted">Loading devBook…</div>
   }
+  // login na thakle login page
   if (!user) return <Navigate to="/login" replace />
+  // login thakle niche navbar shoho page
   return <Shell>{children}</Shell>
 }
 
+// landing/login/signup: login thakle feed e pathay
 function Guest({ children }) {
   const { user, ready } = useAuth()
   const { pathname } = useLocation()

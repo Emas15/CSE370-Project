@@ -19,6 +19,7 @@ export function emojiFor(id) {
   return REACTIONS.find((item) => item.id === id)?.emoji || '🎉'
 }
 
+// emoji picker. click korle parent onReact call kore
 export function ReactionBar({ myReaction, reactions, onReact }) {
   const [open, setOpen] = useState(false)
   const mine = REACTIONS.find((item) => item.id === myReaction)

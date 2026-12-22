@@ -82,6 +82,7 @@ export default function HelpBoard({ scope }) {
 
   const meId = Number(user?.user_id)
   const plans = requests.filter((request) => request.kind === 'plan' || request.kind === 'project')
+  // mine tab = sudhu nijer plan. contribute tab = onner plan
   const visible = plans.filter((request) => (
     mine ? Number(request.user_id) === meId : Number(request.user_id) !== meId
   ))

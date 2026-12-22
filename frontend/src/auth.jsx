@@ -27,6 +27,7 @@ export function AuthProvider({ children }) {
   }, [])
 
   async function login(email, password) {
+    // API theke token + user. token save, porer request e pathay
     const data = await loginAccount(email, password)
     localStorage.setItem('devbook_token', data.token)
     setUser(data.user)
@@ -34,6 +35,7 @@ export function AuthProvider({ children }) {
   }
 
   async function register(body) {
+    // signup er por o login er moto token save
     const data = await registerAccount(body)
     localStorage.setItem('devbook_token', data.token)
     setUser(data.user)
@@ -41,11 +43,13 @@ export function AuthProvider({ children }) {
   }
 
   function logout() {
+    // token muche dile abar login lagbe
     localStorage.removeItem('devbook_token')
     setUser(null)
   }
 
   async function refresh() {
+    // profile edit er por current user abar load
     const me = await getMe()
     setUser(me)
     return me

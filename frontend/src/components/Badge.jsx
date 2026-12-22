@@ -43,6 +43,7 @@ function Mark({ id }) {
   )
 }
 
+// badge id onujayi icon + naam. locked hole halka color
 export function BadgeIcon({ id, name, locked = false }) {
   return (
     <span

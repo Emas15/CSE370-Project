@@ -21,6 +21,7 @@ const empty = {
 
 export default function Feed() {
   const { user } = useAuth()
+  // all = sobar post, following = Feature 6 jaader follow kori tader post
   const [scope, setScope] = useState('all')
   const [posts, setPosts] = useState([])
   const [projects, setProjects] = useState([])
@@ -36,6 +37,7 @@ export default function Feed() {
   async function load() {
     setError('')
     try {
+      // post list ar nijer project (link korar jonno) ekshathe
       const [feed, options] = await Promise.all([getPosts(scope), getPostOptions()])
       setPosts(feed)
       setProjects(options.projects || [])
@@ -45,6 +47,7 @@ export default function Feed() {
   }
 
   useEffect(() => {
+    // tab bodlale abar load
     load()
   }, [scope])
 
@@ -53,6 +56,7 @@ export default function Feed() {
     setMessage('')
     setError('')
     try {
+      // notun post. create e 5 point (backend)
       await createPost(form)
       setForm(empty)
       setOpen(false)

@@ -30,6 +30,7 @@ export default function Signup() {
     setBusy(true)
     setError('')
     try {
+      // USER + DEVELOPER row banay, tarpor login er moto feed e
       await register(form)
       navigate('/feed')
     } catch (err) {

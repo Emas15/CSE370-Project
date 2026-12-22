@@ -15,6 +15,7 @@ export default function Projects() {
   async function load() {
     setError('')
     try {
+      // sobar project. Feature 2 gallery
       setProjects(await getProjects())
     } catch (err) {
       setError(err.message)
@@ -22,6 +23,7 @@ export default function Projects() {
   }
 
   useEffect(() => {
+    // page khullei ekbar load
     load()
   }, [])
 

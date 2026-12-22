@@ -38,6 +38,7 @@ export default function ProjectForm({ initial, onSaved, onCancel }) {
       tech_stack: form.tech.split(',').map((s) => s.trim()).filter(Boolean),
     }
     try {
+      // project_id thakle edit. naile notun, create e 10 point
       const saved = form.project_id
         ? await updateProject(form.project_id, body)
         : await createProject(body)

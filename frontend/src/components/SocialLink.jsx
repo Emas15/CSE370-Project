@@ -12,6 +12,7 @@ function logoUrls(slug) {
 export default function SocialLink({ label, url, slug }) {
   const [source, setSource] = useState(0)
   const urls = logoUrls(slug)
+  // link na thakle kichu dekhay na
   if (!url) return null
 
   return (

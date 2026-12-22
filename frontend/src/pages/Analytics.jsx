@@ -19,6 +19,7 @@ export default function Analytics() {
   const [error, setError] = useState('')
 
   useEffect(() => {
+    // SQL COUNT theke nijer post, reaction, comment, follow, story
     getMyAnalytics().then(setData).catch((err) => setError(err.message))
   }, [])
 
