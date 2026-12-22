@@ -119,18 +119,21 @@ export default function Landing() {
           </span>
           <div><h3>Show what you build</h3><p>Projects, tools, demos and source links.</p></div>
         </article>
+        <span className="home-flow" aria-hidden="true"><i /><i /><i /></span>
         <article>
           <span className="home-feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="8" r="3" /><path d="M3.5 20v-1.5A4.5 4.5 0 0 1 8 14h2a4.5 4.5 0 0 1 4.5 4.5V20zM16 5.5a3 3 0 0 1 0 5.8M17 14h.5a4 4 0 0 1 4 4v2" /></svg>
           </span>
           <div><h3>Find your people</h3><p>Match skills with the right collaborators.</p></div>
         </article>
+        <span className="home-flow" aria-hidden="true"><i /><i /><i /></span>
         <article>
           <span className="home-feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" /><path d="m3 6 5-3 5 4 7-5" /></svg>
           </span>
           <div><h3>Grow as you contribute</h3><p>Earn points, unlock badges and rise up.</p></div>
         </article>
+        <span className="home-flow" aria-hidden="true"><i /><i /><i /></span>
         <article>
           <span className="home-feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4M12 13v5M8 21h8M9 18h6" /></svg>
