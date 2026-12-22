@@ -7,12 +7,6 @@ import { useAuth } from '../auth'
 import ThemeToggle from '../components/ThemeToggle'
 import { btnClass, fieldClass } from '../components/ui.jsx'
 
-const DEMOS = [
-  { email: 'ayesha@devbook.test', name: 'Ayesha' },
-  { email: 'rafiul@devbook.test', name: 'Rafiul' },
-  { email: 'nabila@devbook.test', name: 'Nabila' },
-]
-
 export default function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
@@ -56,21 +50,6 @@ export default function Login() {
             {busy ? 'Checking…' : 'Log in'}
           </button>
         </form>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {DEMOS.map((demo) => (
-            <button
-              key={demo.email}
-              type="button"
-              className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-muted"
-              onClick={() => {
-                setEmail(demo.email)
-                setPassword('devbook123')
-              }}
-            >
-              {demo.name}
-            </button>
-          ))}
-        </div>
         <p className="mt-6 text-sm text-muted">
           New here? <Link to="/signup" className="font-semibold text-accent">Create an account</Link>
         </p>
