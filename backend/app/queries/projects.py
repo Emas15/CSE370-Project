@@ -26,7 +26,7 @@ SELECT
   u.full_name AS owner_name, -- owner er naam
   u.avatar_url AS owner_avatar -- owner er photo
 FROM PROJECT p
-JOIN USER u ON u.user_id = p.user_id
+JOIN USER u ON u.user_id = p.user_id AND u.account_status = 'active'
 ORDER BY p.created_at DESC, p.project_id DESC;
 """
 
@@ -46,7 +46,7 @@ SELECT
   u.full_name AS owner_name,
   u.avatar_url AS owner_avatar
 FROM PROJECT p
-JOIN USER u ON u.user_id = p.user_id
+JOIN USER u ON u.user_id = p.user_id AND u.account_status = 'active'
 WHERE p.user_id = %s
 ORDER BY p.created_at DESC, p.project_id DESC;
 """
@@ -67,7 +67,7 @@ SELECT
   u.full_name AS owner_name,
   u.avatar_url AS owner_avatar
 FROM PROJECT p
-JOIN USER u ON u.user_id = p.user_id
+JOIN USER u ON u.user_id = p.user_id AND u.account_status = 'active'
 WHERE p.project_id = %s;
 """
 

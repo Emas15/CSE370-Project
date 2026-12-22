@@ -81,7 +81,7 @@ def get_profile(user_id: int, me: int = Depends(get_current_user_id)):
     with get_cursor() as (_conn, cursor):
         cursor.execute(q.GET_PROFILE, (user_id,))
         profile = cursor.fetchone()
-        if not profile:
+        if not profile or profile.get("account_status") != "active":
             raise HTTPException(status_code=404, detail="User not found")
         # login kora user ki onake follow kore
         cursor.execute(q.AM_I_FOLLOWING, (me, user_id))

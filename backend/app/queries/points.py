@@ -19,6 +19,7 @@ SELECT
   CAST(COALESCE(SUM(ph.points), 0) AS SIGNED) AS total_points -- NULL hole 0
 FROM USER u
 LEFT JOIN POINT_HISTORY ph ON ph.user_id = u.user_id
+WHERE u.account_status = 'active'
 GROUP BY u.user_id, u.full_name, u.bio
 ORDER BY total_points DESC, u.full_name ASC;
 """

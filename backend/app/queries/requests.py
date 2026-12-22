@@ -27,7 +27,7 @@ SELECT
   u.avatar_url,
   p.title AS project_title
 FROM COLLAB_REQUEST r
-JOIN USER u ON u.user_id = r.user_id
+JOIN USER u ON u.user_id = r.user_id AND u.account_status = 'active'
 LEFT JOIN PROJECT p ON p.project_id = r.project_id
 ORDER BY r.created_at DESC, r.request_id DESC;
 """
@@ -49,7 +49,7 @@ SELECT
   u.full_name,
   u.avatar_url -- profile photo, na thakle null
 FROM COLLAB_COMMENT c
-JOIN USER u ON u.user_id = c.user_id
+JOIN USER u ON u.user_id = c.user_id AND u.account_status = 'active'
 WHERE c.request_id = %s
 ORDER BY c.created_at ASC, c.comment_id ASC;
 """
@@ -77,7 +77,7 @@ FROM COLLAB_REQUEST_SKILL rs
 JOIN USER_SKILL us
   ON us.skill_id = rs.skill_id
  AND us.proficiency_level = 'Beginner'
-JOIN USER u ON u.user_id = us.user_id
+JOIN USER u ON u.user_id = us.user_id AND u.account_status = 'active'
 JOIN SKILL s ON s.skill_id = us.skill_id
 WHERE rs.request_id = %s
   AND u.user_id <> (

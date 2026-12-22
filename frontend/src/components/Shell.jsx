@@ -175,6 +175,11 @@ export default function Shell({ children }) {
           </Link>
           <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
+            {user?.is_admin && (
+              <Link to="/admin" className="text-sm font-semibold text-accent">
+                Admin
+              </Link>
+            )}
             <button type="button" onClick={logout} className="text-sm font-semibold text-muted">
               Log out
             </button>

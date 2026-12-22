@@ -4,6 +4,7 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuth } from './auth'
 import Shell from './components/Shell'
+import Admin from './pages/Admin'
 import Analytics from './pages/Analytics'
 import Developers from './pages/Developers'
 import Feed from './pages/Feed'
@@ -16,6 +17,24 @@ import Profile from './pages/Profile'
 import ProjectDetail from './pages/ProjectDetail'
 import Projects from './pages/Projects'
 import Signup from './pages/Signup'
+
+// admin page. ADMIN na hole feed e ferot
+function AdminGate({ children }) {
+  const { user, ready } = useAuth()
+  if (!ready) {
+    return (
+      <div className="grid min-h-screen place-items-center">
+        <div className="text-center">
+          <BrandLogo className="mx-auto h-14 w-auto" />
+          <p className="mt-3 text-sm text-muted">Loading devBook…</p>
+        </div>
+      </div>
+    )
+  }
+  if (!user) return <Navigate to="/login" replace />
+  if (!user.is_admin) return <Navigate to="/feed" replace />
+  return <Shell>{children}</Shell>
+}
 
 // login chara feature page e dhukte dey na
 function Gate({ children }) {
@@ -60,6 +79,7 @@ export default function App() {
       <Route path="/matcher" element={<Gate><Matcher /></Gate>} />
       <Route path="/leaderboard" element={<Gate><Leaderboard /></Gate>} />
       <Route path="/analytics" element={<Gate><Analytics /></Gate>} />
+      <Route path="/admin" element={<AdminGate><Admin /></AdminGate>} />
       <Route path="/u/:userId" element={<Gate><Profile /></Gate>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

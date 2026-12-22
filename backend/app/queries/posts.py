@@ -54,7 +54,7 @@ SELECT
     WHERE c.post_id = p.post_id
   ) AS comment_count
 FROM POST p
-JOIN USER u ON u.user_id = p.user_id
+JOIN USER u ON u.user_id = p.user_id AND u.account_status = 'active'
 LEFT JOIN PROJECT proj ON proj.project_id = p.project_id
 LEFT JOIN STORY s ON s.story_id = p.story_id
 """
@@ -115,7 +115,8 @@ WHERE post_id = %s;
 """
 
 LIST_PROJECTS = """
-SELECT project_id, title, user_id
-FROM PROJECT
-ORDER BY title;
+SELECT p.project_id, p.title, p.user_id
+FROM PROJECT p
+JOIN USER u ON u.user_id = p.user_id AND u.account_status = 'active'
+ORDER BY p.title;
 """

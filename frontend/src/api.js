@@ -380,3 +380,69 @@ export function getMyPoints() {
 export function getMyAnalytics() {
   return request('/api/analytics/me')
 }
+
+// ----- admin dashboard. ADMIN table check backend e -----
+
+function adminQuery(path, q) {
+  const query = new URLSearchParams({ q: q || '' })
+  return request(`${path}?${query.toString()}`)
+}
+
+export function getAdminOverview() {
+  return request('/api/admin/overview')
+}
+
+export function getAdminUsers(q) {
+  return adminQuery('/api/admin/users', q)
+}
+
+export function setAdminUserStatus(userId, accountStatus) {
+  return request(`/api/admin/users/${userId}/status`, {
+    method: 'PUT',
+    body: JSON.stringify({ account_status: accountStatus }),
+  })
+}
+
+export function appointAdmin(userId) {
+  return request(`/api/admin/users/${userId}/admin`, { method: 'POST' })
+}
+
+export function removeAdmin(userId) {
+  return request(`/api/admin/users/${userId}/admin`, { method: 'DELETE' })
+}
+
+export function deleteAdminUser(userId) {
+  return request(`/api/admin/users/${userId}`, { method: 'DELETE' })
+}
+
+export function getAdminPosts(q) {
+  return adminQuery('/api/admin/posts', q)
+}
+
+export function deleteAdminPost(postId) {
+  return request(`/api/admin/posts/${postId}`, { method: 'DELETE' })
+}
+
+export function getAdminProjects(q) {
+  return adminQuery('/api/admin/projects', q)
+}
+
+export function deleteAdminProject(projectId) {
+  return request(`/api/admin/projects/${projectId}`, { method: 'DELETE' })
+}
+
+export function getAdminComments(q) {
+  return adminQuery('/api/admin/comments', q)
+}
+
+export function deleteAdminComment(kind, commentId) {
+  return request(`/api/admin/comments/${kind}/${commentId}`, { method: 'DELETE' })
+}
+
+export function getAdminRequests(q) {
+  return adminQuery('/api/admin/requests', q)
+}
+
+export function deleteAdminRequest(requestId) {
+  return request(`/api/admin/requests/${requestId}`, { method: 'DELETE' })
+}

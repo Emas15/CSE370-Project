@@ -41,6 +41,7 @@ SELECT
   {SKILL_NAMES}
 FROM USER u
 LEFT JOIN DEVELOPER d ON d.user_id = u.user_id
+WHERE u.account_status = 'active'
 ORDER BY u.full_name;
 """
 
@@ -63,7 +64,9 @@ SELECT
   {SKILL_NAMES}
 FROM USER u
 LEFT JOIN DEVELOPER d ON d.user_id = u.user_id
-WHERE u.full_name LIKE %s
+WHERE u.account_status = 'active'
+  AND (
+    u.full_name LIKE %s
    OR u.user_id IN (
         SELECT us.user_id
         FROM USER_SKILL us
@@ -76,5 +79,6 @@ WHERE u.full_name LIKE %s
         JOIN PROJECT_TECH_STACK t ON t.project_id = p.project_id
         WHERE t.tech_stack LIKE %s
       )
+  )
 ORDER BY u.full_name;
 """

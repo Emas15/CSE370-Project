@@ -19,6 +19,7 @@ SELECT
   u.created_at,
   d.experience_level,
   d.availability_status,
+  u.account_status,
   (
     SELECT COALESCE(SUM(points), 0)
     FROM POINT_HISTORY ph

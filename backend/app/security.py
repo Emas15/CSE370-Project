@@ -16,7 +16,9 @@ import hmac
 import os
 import time
 
-from fastapi import Header, HTTPException
+from fastapi import Depends, Header, HTTPException
+
+from app.db import get_cursor
 
 
 def _secret() -> str:
@@ -91,4 +93,24 @@ def get_current_user_id(authorization: str | None = Header(default=None)) -> int
     user_id = read_token(token)
     if not user_id:
         raise HTTPException(status_code=401, detail="Login expired. Please log in again.")
+    # token thik holeo disabled account ar kaj korte parbe na
+    with get_cursor() as (_conn, cursor):
+        cursor.execute(
+            "SELECT account_status FROM USER WHERE user_id = %s",
+            (user_id,),
+        )
+        row = cursor.fetchone()
+    if not row:
+        raise HTTPException(status_code=401, detail="Login expired. Please log in again.")
+    if row["account_status"] != "active":
+        raise HTTPException(status_code=403, detail="This account is disabled")
+    return user_id
+
+
+def require_admin(user_id: int = Depends(get_current_user_id)) -> int:
+    # ADMIN table e row na thakle dashboard er API bondho
+    with get_cursor() as (_conn, cursor):
+        cursor.execute("SELECT user_id FROM ADMIN WHERE user_id = %s", (user_id,))
+        if not cursor.fetchone():
+            raise HTTPException(status_code=403, detail="Admin access required")
     return user_id

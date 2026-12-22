@@ -23,7 +23,7 @@ SELECT
   u.full_name
 FROM STORY s
 JOIN PROJECT p ON p.project_id = s.project_id
-JOIN USER u ON u.user_id = s.user_id
+JOIN USER u ON u.user_id = s.user_id AND u.account_status = 'active'
 ORDER BY s.created_at DESC;
 """
 
@@ -40,7 +40,7 @@ SELECT
   u.full_name
 FROM STORY s
 JOIN PROJECT p ON p.project_id = s.project_id
-JOIN USER u ON u.user_id = s.user_id
+JOIN USER u ON u.user_id = s.user_id AND u.account_status = 'active'
 WHERE s.user_id = %s
 ORDER BY s.created_at DESC;
 """

@@ -19,9 +19,12 @@ SELECT
   u.facebook_url, -- facebook link
   u.avatar_url, -- profile photo path
   d.experience_level, -- Junior / Mid ...
-  d.availability_status -- Available / Open to collaborate
+  d.availability_status, -- Available / Open to collaborate
+  u.account_status, -- active / disabled
+  a.admin_level -- ADMIN row thakle admin
 FROM USER u
 LEFT JOIN DEVELOPER d ON d.user_id = u.user_id
+LEFT JOIN ADMIN a ON a.user_id = u.user_id
 WHERE u.email = %s;
 """
 
@@ -39,9 +42,12 @@ SELECT
   u.avatar_url,
   u.created_at,
   d.experience_level,
-  d.availability_status
+  d.availability_status,
+  u.account_status,
+  a.admin_level
 FROM USER u
 LEFT JOIN DEVELOPER d ON d.user_id = u.user_id
+LEFT JOIN ADMIN a ON a.user_id = u.user_id
 WHERE u.user_id = %s;
 """
 

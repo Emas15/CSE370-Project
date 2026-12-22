@@ -19,7 +19,8 @@ CREATE TABLE USER (
   github_url     VARCHAR(255),
   linkedin_url   VARCHAR(255),
   facebook_url   VARCHAR(255),
-  avatar_url     VARCHAR(255),
+  avatar_url     VARCHAR(500),
+  account_status VARCHAR(20) NOT NULL DEFAULT 'active',
   created_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -71,7 +72,7 @@ CREATE TABLE PROJECT (
   description   TEXT,
   github_link   VARCHAR(255),
   demo_link     VARCHAR(255),
-  image_url     VARCHAR(255),
+  image_url     VARCHAR(500),
   status        VARCHAR(30) NOT NULL,
   created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   user_id       INT NOT NULL,
@@ -127,7 +128,7 @@ CREATE TABLE POST (
   content      TEXT NOT NULL,
   inspiration  TEXT,
   solution     TEXT,
-  image_url    VARCHAR(255),
+  image_url    VARCHAR(500),
   created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   user_id      INT NOT NULL,
   project_id   INT NULL,

@@ -19,6 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.routers import (
+    admin,
     analytics,
     auth,
     follows,
@@ -75,6 +76,7 @@ app.include_router(matcher.router)      # Member 3 Feature 7
 app.include_router(points.router)       # Member 3 Feature 8
 app.include_router(analytics.router)    # Member 3 Feature 9
 app.include_router(uploads.router)      # photo upload, feature na
+app.include_router(admin.router)        # ADMIN table, dashboard
 
 # uploaded image serve. path: /uploads/filename
 _upload_dir = Path(__file__).resolve().parents[1] / "uploads"

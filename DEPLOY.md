@@ -16,10 +16,18 @@
    - `DB_PASSWORD` = MySQL password
    - `DB_NAME` = `devbook` (create after first connect) or MySQL default DB name
    - `CORS_ORIGINS` = frontend URL (e.g. `https://xxx.vercel.app`)
-5. Run SQL once on MySQL:
+   - Cloudflare R2, nahole upload kora chobi redeploy te muche jay:
+     - `R2_ACCOUNT_ID`
+     - `R2_ACCESS_KEY_ID`
+     - `R2_SECRET_ACCESS_KEY`
+     - `R2_BUCKET`
+     - `R2_PUBLIC_URL` = bucket er public URL, e.g. `https://pub-xxxx.r2.dev`
+5. Run SQL once on a new database:
    - `sql/database_creation.sql`
    - `sql/dummy_data.sql`
    - If Railway DB name is not `devbook`, change `CREATE DATABASE` / `USE` to that name
+   - `database_creation.sql` chalale database muche jay. Already chalano database e `sql/widen_image_urls.sql` ar `sql/admin_setup.sql` chalan.
+   - Admin dashboard: `ADMIN` table e jar row ache, shei `/admin` dekhte pare.
 
 ## 2) Vercel Frontend
 1. Deploy `frontend/`

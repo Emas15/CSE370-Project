@@ -37,7 +37,7 @@ SELECT
   u.bio,
   f.since -- kobe theke follow
 FROM FOLLOWS f
-JOIN USER u ON u.user_id = f.follower_id
+JOIN USER u ON u.user_id = f.follower_id AND u.account_status = 'active'
 WHERE f.following_id = %s
 ORDER BY f.since DESC;
 """
@@ -51,7 +51,7 @@ SELECT
   u.bio,
   f.since
 FROM FOLLOWS f
-JOIN USER u ON u.user_id = f.following_id
+JOIN USER u ON u.user_id = f.following_id AND u.account_status = 'active'
 WHERE f.follower_id = %s
 ORDER BY f.since DESC;
 """

@@ -45,6 +45,8 @@ def _public_user(row: dict) -> dict:
         "avatar_url": row.get("avatar_url"),
         "experience_level": row.get("experience_level"),
         "availability_status": row.get("availability_status"),
+        "is_admin": bool(row.get("admin_level")),
+        "admin_level": row.get("admin_level"),
     }
 
 
@@ -102,6 +104,8 @@ def login(body: LoginBody):
         # email nai, ba password mile na — same message
         if not row or not verify_password(password, row["password_hash"]):
             raise HTTPException(status_code=401, detail="Email or password is wrong")
+        if row.get("account_status") != "active":
+            raise HTTPException(status_code=403, detail="This account is disabled")
 
         return {
             "token": make_token(row["user_id"]),
@@ -117,4 +121,6 @@ def me(user_id: int = Depends(get_current_user_id)):
         row = cursor.fetchone()
         if not row:
             raise HTTPException(status_code=404, detail="User not found")
+        if row.get("account_status") != "active":
+            raise HTTPException(status_code=403, detail="This account is disabled")
         return _public_user(row)

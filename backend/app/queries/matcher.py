@@ -27,7 +27,7 @@ SELECT
   p.user_id,
   u.full_name AS owner_name
 FROM PROJECT p
-JOIN USER u ON u.user_id = p.user_id
+JOIN USER u ON u.user_id = p.user_id AND u.account_status = 'active'
 ORDER BY p.title;
 """
 
@@ -55,7 +55,7 @@ SELECT
   p.user_id,
   u.full_name AS owner_name
 FROM PROJECT p
-JOIN USER u ON u.user_id = p.user_id
+JOIN USER u ON u.user_id = p.user_id AND u.account_status = 'active'
 WHERE p.project_id = %s;
 """
 
@@ -109,7 +109,7 @@ FROM PROJECT_SKILL ps -- project er required skills
 JOIN USER_SKILL us
   ON us.skill_id = ps.skill_id -- same skill_id mane overlap
 JOIN USER u
-  ON u.user_id = us.user_id -- oi skill wala user
+  ON u.user_id = us.user_id AND u.account_status = 'active' -- oi skill wala user
 JOIN SKILL s
   ON s.skill_id = us.skill_id -- skill er naam
 WHERE ps.project_id = %s -- ei project
@@ -137,7 +137,7 @@ SELECT
     SEPARATOR ', '
   ) AS matched_skills
 FROM USER_SKILL us
-JOIN USER u ON u.user_id = us.user_id
+JOIN USER u ON u.user_id = us.user_id AND u.account_status = 'active'
 JOIN SKILL s ON s.skill_id = us.skill_id
 WHERE us.skill_id IN (/*SKILLS*/)
   AND u.user_id <> %s

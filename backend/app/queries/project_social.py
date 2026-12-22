@@ -55,7 +55,7 @@ SELECT
   u.full_name,
   u.avatar_url -- profile photo, na thakle null
 FROM PROJECT_COMMENT c
-JOIN USER u ON u.user_id = c.user_id
+JOIN USER u ON u.user_id = c.user_id AND u.account_status = 'active'
 WHERE c.project_id = %s
 ORDER BY c.created_at ASC, c.comment_id ASC;
 """
