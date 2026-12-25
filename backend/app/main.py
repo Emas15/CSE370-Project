@@ -12,11 +12,9 @@ Docs:
 """
 
 import os
-from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 
 from app.routers import (
     admin,
@@ -34,6 +32,7 @@ from app.routers import (
     uploads,
     users,
 )
+from app.routers.uploads import serve_upload
 
 # FastAPI app object
 app = FastAPI(
@@ -79,9 +78,10 @@ app.include_router(uploads.router)      # photo upload, feature na
 app.include_router(admin.router)        # ADMIN table, dashboard
 
 # uploaded image serve. path: /uploads/filename
-_upload_dir = Path(__file__).resolve().parents[1] / "uploads"
-_upload_dir.mkdir(parents=True, exist_ok=True)
-app.mount("/uploads", StaticFiles(directory=str(_upload_dir)), name="uploads")
+# Railway bucket thakle file sekhane, naile local disk
+@app.get("/uploads/{filename}")
+def uploaded_image(filename: str):
+    return serve_upload(filename)
 
 
 @app.get("/")

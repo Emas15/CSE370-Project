@@ -16,12 +16,13 @@
    - `DB_PASSWORD` = MySQL password
    - `DB_NAME` = `devbook` (create after first connect) or MySQL default DB name
    - `CORS_ORIGINS` = frontend URL (e.g. `https://xxx.vercel.app`)
-   - Cloudflare R2, nahole upload kora chobi redeploy te muche jay:
-     - `R2_ACCOUNT_ID`
-     - `R2_ACCESS_KEY_ID`
-     - `R2_SECRET_ACCESS_KEY`
-     - `R2_BUCKET`
-     - `R2_PUBLIC_URL` = bucket er public URL, e.g. `https://pub-xxxx.r2.dev`
+   - Railway bucket, nahole upload kora chobi redeploy te muche jay. Card lage na:
+     - `BUCKET`
+     - `ACCESS_KEY_ID`
+     - `SECRET_ACCESS_KEY`
+     - `ENDPOINT`
+     - `REGION`
+     - Bucket private. DB te `/uploads/filename` thake, backend bucket theke chobi dey.
 5. Run SQL once on a new database:
    - `sql/database_creation.sql`
    - `sql/dummy_data.sql`
